@@ -1,33 +1,43 @@
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, Gauge, MessageCircle, ShieldCheck } from "lucide-react";
+import { ArrowRight, BrainCircuit, Code2, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import portrait from "../assets/me.jpeg";
 
 const facts = [
   { label: "BASED IN", value: "Pretoria, South Africa" },
-  { label: "BACKGROUND", value: "Data Science & Analytics" },
-  { label: "FOCUS", value: "Web apps · AI · Security" },
-  { label: "WORKING", value: "Remote or in person" },
+  { label: "EDUCATION", value: "Data Science & Analytics" },
+  { label: "DISCIPLINES", value: "Development · Pentesting · Data" },
+  { label: "AVAILABILITY", value: "Open to client projects" },
 ];
 
-const principles = [
+const disciplines = [
   {
-    icon: MessageCircle,
-    title: "Clear communication",
+    icon: Code2,
+    title: "Software Development",
     description:
-      "You always know what is being built, how far along it is and what comes next. Quick replies, no jargon.",
-  },
-  {
-    icon: Gauge,
-    title: "Fast, modern builds",
-    description:
-      "Websites and apps that load quickly, look right on a phone and are easy to keep updating.",
+      "Full-stack web applications built with React, TypeScript and modern tooling. Fast, responsive and maintainable, from first sketch to deployment.",
   },
   {
     icon: ShieldCheck,
-    title: "Security by default",
+    title: "Penetration Testing",
     description:
-      "My cybersecurity studies shape how I build: safe forms, sensible access rules and no careless shortcuts.",
+      "Security assessments of web applications and systems: finding vulnerabilities, explaining the risk in plain language and recommending practical fixes.",
+  },
+  {
+    icon: BrainCircuit,
+    title: "Data Science & Analytics",
+    description:
+      "Turning raw data into clear insight, from cleaning and analysis to dashboards and machine learning models that support real decisions.",
+  },
+];
+
+const experience = [
+  {
+    title: "Web Application Pentesting- Jr Analyst",
+    source: "Just Hacking Training",
+    description:
+      "I completed a 6-week web application penetration testing course, where I learned how to identify and exploit vulnerabilities in web applications, and how to report findings effectively.",
+    link: "https://learn.justhacking.com/completion/25321d9d40e60f41", 
   },
 ];
 
@@ -49,27 +59,29 @@ export default function About() {
             ABOUT ME
           </span>
           <h1>
-            Hi, I'm Moisha.
+            Moisha Ndlovu.
             <br />
-            <span className="gradient-text">I build things that work.</span>
+            <span className="gradient-text">Developer. Pentester. Data analyst.</span>
           </h1>
 
           <p>
-            I'm a developer  data science student based in Pretoria. I
-            design and build web applications and AI-powered tools, and I
-            care as much about how a product feels to use as how it is
-            built underneath.
+            I'm a Data Science and Analytics student based in Pretoria,
+            working at the intersection of software development, penetration
+            testing and data. I build digital products, test them the way an
+            attacker would, and use data to understand how they perform.
           </p>
           <p>
-            My main project is StudyFlow AI, a full-stack study platform that
-            turns learning topics into structured lessons. Building it taught
-            me to take an idea from a rough sketch to something people can
-            actually use.
+            That combination shapes how I work. Applications I build are
+            designed with security in mind from the start, and the systems I
+            assess are examined with a developer's understanding of how they
+            were made. Every engagement ends with clear findings and
+            practical next steps, not just a list of problems.
           </p>
           <p>
-            I'm now taking on client work: business websites, web apps and AI
-            features for people who want something modern, reliable and
-            secure.
+            My flagship project, StudyFlow AI, is a full-stack platform that
+            turns learning topics into structured lessons. I'm now taking on
+            client work: web applications, security assessments and data
+            analysis for businesses that want reliable results.
           </p>
 
           <div className="hero-actions">
@@ -77,7 +89,7 @@ export default function About() {
               Work with me <ArrowRight size={17} aria-hidden="true" />
             </Link>
             <Link to="/projects" className="button button-secondary">
-              See my projects
+              View my projects
             </Link>
           </div>
         </motion.div>
@@ -102,14 +114,18 @@ export default function About() {
         ))}
       </section>
 
-      <section className="page-container section-inner" aria-label="How I work">
+      <section className="page-container section-inner" aria-label="Areas of expertise">
         <div className="section-heading">
-          <span className="eyebrow">HOW I WORK</span>
-          <h2>What you can expect from me.</h2>
+          <span className="eyebrow">WHAT I BRING</span>
+          <h2>Three disciplines, one standard of work.</h2>
+          <p>
+            Clear communication, careful testing and honest reporting are
+            part of every project, whatever the discipline.
+          </p>
         </div>
 
         <div className="expertise-grid">
-          {principles.map((item, index) => {
+          {disciplines.map((item, index) => {
             const Icon = item.icon;
             return (
               <motion.article className="expertise-card" key={item.title} {...fade(index * 0.12)}>
@@ -121,6 +137,33 @@ export default function About() {
           })}
         </div>
       </section>
+
+      {experience.length > 0 && (
+        <section className="page-container section-inner" aria-label="Hands-on experience">
+          <div className="section-heading">
+            <span className="eyebrow">HANDS-ON EXPERIENCE</span>
+            <h2>Security work, in practice.</h2>
+          </div>
+
+          <div className="project-grid">
+            {experience.map((item, index) => (
+              <motion.article className="project-card" key={item.title} {...fade(index * 0.12)}>
+                <div className="project-top">
+                  <span>{item.source.toUpperCase()}</span>
+                  <span className="project-category">PENETRATION TESTING</span>
+                </div>
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
+                {item.link && (
+                  <a href={item.link} target="_blank" rel="noopener noreferrer">
+                    View credential <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </motion.article>
+            ))}
+          </div>
+        </section>
+      )}
     </>
   );
 }
