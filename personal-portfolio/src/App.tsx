@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import useSpotlight from "./hooks/useSpotlight";
 import { motion } from "framer-motion";
 import Navbar from "./components/Navbar";
 import Home from "./Pages/Home";
@@ -21,6 +22,7 @@ function PageWrapper({ children }: { children: React.ReactNode }) {
 }
 
 export default function App() {
+  useSpotlight();
   return (
     <>
       <Navbar />
