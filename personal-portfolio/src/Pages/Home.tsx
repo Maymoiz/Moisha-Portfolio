@@ -12,7 +12,7 @@ import { Link } from "react-router-dom";
 import portrait from "../assets/me.jpeg";
 import Terminal from "../components/Terminal";
 
-type Expertise = {
+type Service = {
   icon: LucideIcon;
   title: string;
   description: string;
@@ -27,22 +27,44 @@ type Project = {
   label: string;
 };
 
-const expertise: Expertise[] = [
+const services: Service[] = [
   {
     icon: Code2,
-    title: "Software Development",
-    description: "Building responsive applications and practical digital products.",
-  },
-  {
-    icon: BrainCircuit,
-    title: "AI & Data Science",
-    description: "Exploring intelligent systems, data and machine learning.",
+    title: "Web Development",
+    description:
+      "Fast, modern websites and web applications that look right on every device and are easy to maintain and grow.",
   },
   {
     icon: ShieldCheck,
-    title: "Cybersecurity",
-    description: "Learning security testing, ethical hacking and vulnerability analysis.",
+    title: "Security Testing",
+    description:
+      "Penetration testing of web applications: finding weaknesses before attackers do, with clear reports and practical fixes.",
   },
+  {
+    icon: BrainCircuit,
+    title: "Data & AI Solutions",
+    description:
+      "Data analysis, dashboards and AI-powered features that turn raw information into decisions you can act on.",
+  },
+];
+
+const process = [
+  { step: "01", title: "Discuss", text: "We talk through your goals, scope and timeline." },
+  { step: "02", title: "Plan", text: "You get a clear proposal with deliverables and pricing." },
+  { step: "03", title: "Build or test", text: "I do the work and keep you updated along the way." },
+  { step: "04", title: "Deliver", text: "Handover, documentation and support after launch." },
+];
+
+// Edit this list to match the tools you actually use.
+const skills = [
+  "React",
+  "TypeScript",
+  "Python",
+  "SQL",
+  "Data Analysis",
+  "Machine Learning",
+  "Web App Security Testing",
+  "Vulnerability Reporting",
 ];
 
 const projects: Project[] = [
@@ -84,6 +106,13 @@ export default function Home() {
     show: { opacity: 1, y: 0, transition: { duration: reduceMotion ? 0 : 0.6, ease: "easeOut" } },
   };
 
+  const reveal = (delay = 0) => ({
+    initial: { opacity: 0, y: reduceMotion ? 0 : 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true, margin: "-60px" },
+    transition: { delay: reduceMotion ? 0 : delay, duration: reduceMotion ? 0 : 0.5 },
+  });
+
   return (
     <>
       <section className="hero page-container" aria-label="Introduction">
@@ -95,30 +124,32 @@ export default function Home() {
         >
           <motion.div className="eyebrow" variants={item}>
             <span className="status-dot" aria-hidden="true" />
-            SOFTWARE DEVELOPER · AI · CYBERSECURITY
+            DEVELOPER · PENTESTER · DATA ANALYST
           </motion.div>
 
           <motion.h1 variants={item}>
-            Building technology
+            Secure software.
             <br />
-            <span className="gradient-text">with purpose.</span>
+            <span className="gradient-text">Smarter data.</span>
           </motion.h1>
 
-          <motion.div variants={item}><Terminal /></motion.div>
+          <motion.div variants={item}>
+            <Terminal />
+          </motion.div>
 
           <motion.p className="hero-description" variants={item}>
-            I'm Moisha Ndlovu, a developer and data science student interested in
-            software engineering, artificial intelligence and cybersecurity. I
-            enjoy turning ideas into practical technology and exploring how
-            systems work.
+            I'm Moisha Ndlovu, a Data Science and Analytics student in
+            Pretoria. I build web applications, test them for security
+            weaknesses and use data to help businesses make better
+            decisions. Available for client projects.
           </motion.p>
 
           <motion.div className="hero-actions" variants={item}>
-            <Link to="/projects" className="button button-primary">
-              Explore my work <ArrowRight size={17} aria-hidden="true" />
+            <Link to="/contact" className="button button-primary">
+              Work with me <ArrowRight size={17} aria-hidden="true" />
             </Link>
-            <Link to="/contact" className="button button-secondary">
-              Get in touch
+            <Link to="/projects" className="button button-secondary">
+              View my work
             </Link>
           </motion.div>
 
@@ -128,11 +159,12 @@ export default function Home() {
                 key={social.label}
                 href={social.href}
                 target="_blank"
-               rel="noopener noreferrer"
+                rel="noopener noreferrer"
               >
                 {social.label} ↗
               </a>
             ))}
+            <Link to="/about">About me →</Link>
           </motion.div>
         </motion.div>
 
@@ -157,42 +189,39 @@ export default function Home() {
             />
           </div>
 
-          <div className="floating-label label-top">AI / ML</div>
+          <div className="floating-label label-top">DATA / AI</div>
           <div className="floating-label label-right">DEVELOPMENT</div>
-          <div className="floating-label label-bottom">CYBERSECURITY</div>
+          <div className="floating-label label-bottom">PENTESTING</div>
         </motion.div>
 
-        <a href="#expertise" className="scroll-indicator">
+        <a href="#services" className="scroll-indicator">
           <ArrowDown size={16} aria-hidden="true" /> SCROLL TO EXPLORE
         </a>
       </section>
 
-      <section className="expertise-section section-light" id="expertise">
+      <section className="expertise-section section-light" id="services">
         <div className="page-container section-inner">
           <div className="section-heading">
-            <span className="eyebrow">WHAT I EXPLORE</span>
-            <h2>Technology, from different perspectives.</h2>
+            <span className="eyebrow">SERVICES</span>
+            <h2>How I can help your business.</h2>
             <p>
-              My interests span building software, understanding data and
-              exploring the security of digital systems.
+              Three areas of work, one consistent standard: clear communication,
+              careful testing and honest results.
             </p>
           </div>
 
           <div className="expertise-grid">
-            {expertise.map((entry, index) => {
-              const Icon = entry.icon;
+            {services.map((service, index) => {
+              const Icon = service.icon;
               return (
                 <motion.article
                   className="expertise-card"
-                  key={entry.title}
-                  initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: "-60px" }}
-                  transition={{ delay: reduceMotion ? 0 : index * 0.12, duration: 0.5 }}
+                  key={service.title}
+                  {...reveal(index * 0.12)}
                 >
                   <Icon size={26} aria-hidden="true" />
-                  <h3>{entry.title}</h3>
-                  <p>{entry.description}</p>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
                 </motion.article>
               );
             })}
@@ -212,10 +241,7 @@ export default function Home() {
             <motion.article
               className="project-card"
               key={project.number}
-              initial={{ opacity: 0, y: reduceMotion ? 0 : 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: reduceMotion ? 0 : index * 0.12, duration: 0.5 }}
+              {...reveal(index * 0.12)}
             >
               <div className="project-top">
                 <span>{project.number} / PROJECT</span>
@@ -239,10 +265,50 @@ export default function Home() {
         </Link>
       </section>
 
+      <section className="expertise-section section-light" aria-label="How it works">
+        <div className="page-container section-inner">
+          <div className="section-heading">
+            <span className="eyebrow">HOW IT WORKS</span>
+            <h2>A simple process from idea to delivery.</h2>
+          </div>
+
+          <div className="project-grid">
+            {process.map((entry, index) => (
+              <motion.article
+                className="project-card"
+                key={entry.step}
+                {...reveal(index * 0.1)}
+              >
+                <div className="project-top">
+                  <span>{entry.step} / STEP</span>
+                </div>
+                <h3>{entry.title}</h3>
+                <p>{entry.text}</p>
+              </motion.article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="featured-section page-container" aria-label="Tools and skills">
+        <div className="section-heading">
+          <span className="eyebrow">TOOLKIT</span>
+          <h2>What I work with.</h2>
+        </div>
+
+        <motion.div className="skill-card" {...reveal()}>
+          <div className="skill-tags">
+            {skills.map((skill) => (
+              <span key={skill}>{skill}</span>
+            ))}
+          </div>
+        </motion.div>
+      </section>
+
       <section className="closing-section">
         <div className="page-container closing-inner">
-          <span className="eyebrow">HAVE SOMETHING IN MIND?</span>
-          <h2>Let's build something meaningful.</h2>
+          <span className="eyebrow">HAVE A PROJECT IN MIND?</span>
+          <h2>Let's build something secure and meaningful.</h2>
           <Link to="/contact" className="button button-light">
             Start a conversation <ArrowRight size={17} aria-hidden="true" />
           </Link>

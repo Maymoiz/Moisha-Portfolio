@@ -871,3 +871,44 @@ body::after {
   .about-photo { order: -1; max-width: 340px; }
   .about-facts { grid-template-columns: repeat(2, 1fr); }
 }
+
+.project-media {
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  margin-bottom: 22px;
+}
+
+.project-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.project-card:hover .project-media img {
+  transform: scale(1.04);
+}
+
+.project-media-empty {
+  display: grid;
+  place-content: center;
+  gap: 8px;
+  text-align: center;
+  border-style: dashed;
+  color: var(--faint);
+  font: 500 11px "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 1.4px;
+}
+
+.project-media-empty small {
+  font-size: 10px;
+  color: var(--purple);
+}
+
+.project-media + .eyebrow {
+  display: block;
+}
