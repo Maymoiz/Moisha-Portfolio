@@ -2,16 +2,17 @@ import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 
-
 type Project = {
   name: string;
   type: string;
   description: string;
   url: string;
-  target?: "_blank";
   liveUrl?: string;
   image: string;
 };
+
+// BASE_URL makes the image paths work on GitHub Pages as well as on your computer.
+const img = (file: string) => `${import.meta.env.BASE_URL}projects/${file}`;
 
 const projects: Project[] = [
   {
@@ -20,8 +21,7 @@ const projects: Project[] = [
     description:
       "An AI-powered study companion that aims to transform topics into structured learning paths, summaries, quizzes and flashcards.",
     url: "https://github.com/Maymoiz/StudyFlow-AI",
-    target: "_blank",
-    image: "/projects/studyflow.png",
+    image: img("studyflow.png"),
   },
   {
     name: "Volo",
@@ -29,26 +29,25 @@ const projects: Project[] = [
     description:
       "An open-source Space Traffic Management project exploring orbital data and predictive orbital safety.",
     url: "https://github.com/Maymoiz/Volo",
-    target: "_blank",
-    image: "/projects/volo.png",
+    image: img("volo.png"),
   },
   {
-  name: "Distance Risk Analyzer",
-  type: "ESP32 · C++ (Arduino) · Wokwi · MQTT · IoT",
-  description:
-    "A distance risk analyzer that uses an ESP32 microcontroller to measure distances and analyze potential risks in real-time, with data visualization and MQTT integration.",
-  url: "https://github.com/Maymoiz/Distance_Risk_Analyzer",
-  liveUrl: "https://wokwi.com/projects/463674829541635073", // or demoUrl / wokwiUrl
-  image: "/projects/DistanceAnalyzer.png",
-},
+    name: "Distance Risk Analyzer",
+    type: "ESP32 · C++ (ARDUINO) · WOKWI · MQTT · IOT",
+    description:
+      "A distance risk analyzer that uses an ESP32 microcontroller to measure distances and analyze potential risks in real-time, with data visualization and MQTT integration.",
+    url: "https://github.com/Maymoiz/Distance_Risk_Analyzer",
+    liveUrl: "https://wokwi.com/projects/463674829541635073",
+    image: img("DistanceAnalyzer.png"),
+  },
   {
     name: "Memory Game",
-    type: " FRONTEND · GAME DEVELOPMENT · WEB DEVELOPMENT",
+    type: "FRONTEND · GAME DEVELOPMENT · WEB DEVELOPMENT",
     description:
       "A simple memory game built with React, TypeScript and Tailwind CSS, featuring a responsive design and interactive gameplay.",
     url: "https://github.com/Maymoiz/Memory-Game",
-    image: "/projects/bluematic.png",
-  }
+    image: img("bluematic.png"),
+  },
 ];
 
 function ProjectImage({ src, name }: { src: string; name: string }) {
@@ -63,7 +62,7 @@ function ProjectImage({ src, name }: { src: string; name: string }) {
       >
         <span>SCREENSHOT COMING SOON</span>
         {/* This hint only shows while you develop, never to visitors */}
-        {import.meta.env.DEV && <small>Add file: public{src}</small>}
+        {import.meta.env.DEV && <small>Check the file name in public/projects</small>}
       </div>
     );
   }
