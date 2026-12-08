@@ -38,7 +38,7 @@ const projects: Project[] = [
       "A distance risk analyzer that uses an ESP32 microcontroller to measure distances and analyze potential risks in real-time, with data visualization and MQTT integration.",
     url: "https://github.com/Maymoiz/Distance_Risk_Analyzer",
     liveUrl: "https://wokwi.com/projects/463674829541635073",
-    image: img("public/projects/bluematic.png"),
+    image: img("DistanceAnalyzer.png"),
   },
   {
     name: "Memory Game",
