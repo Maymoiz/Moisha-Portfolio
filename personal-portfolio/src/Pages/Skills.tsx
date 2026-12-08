@@ -1,7 +1,7 @@
 const groups = [
   {
     title: "Development",
-    skills: ["JavaScript", "TypeScript", "React", "Vite", "Python", "HTML", "CSS"],
+    skills: ["JavaScript", "TypeScript", "React", "Vite", "Python", "HTML", "CSS", "C++", "Arduino", "ESP32"],
   },
   {
     title: "AI & Data",
@@ -13,7 +13,7 @@ const groups = [
   },
   {
     title: "Tools & Platforms",
-    skills: ["Git", "GitHub", "Firebase", "Linux"],
+    skills: ["Git", "GitHub", "Firebase","supabase", "Linux", "Wokwi", "MQTT"],
   },
 ];
 

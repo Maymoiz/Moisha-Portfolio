@@ -34,9 +34,13 @@ export default function Contact() {
           LinkedIn <ArrowUpRight />
         </a>
 
-        <a href="mailto: moishamayndlovu@gmail.com">
-          <Mail /> Email <ArrowUpRight />
-        </a>
+       <a 
+  href="https://mail.google.com/mail/?view=cm&fs=1&to=moishamayndlovu@gmail.com&su=Hello%20from%20Portfolio"
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  <Mail /> Email <ArrowUpRight />
+</a>
       </div>
     </main>
   );

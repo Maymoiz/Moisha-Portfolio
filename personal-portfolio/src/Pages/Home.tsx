@@ -83,8 +83,8 @@ const projects: Project[] = [
     category: "SPACE TECHNOLOGY · PYTHON",
     description:
       "An open-source Space Traffic Management concept exploring orbital data and predictive safety.",
-    link: "",
-    label: "Project details coming soon",
+    link: "https://github.com/Maymoiz/Volo",
+    label: "View on GitHub",
   },
 ];
 

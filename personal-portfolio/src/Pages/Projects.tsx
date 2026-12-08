@@ -8,6 +8,8 @@ type Project = {
   type: string;
   description: string;
   url: string;
+  target?: "_blank";
+  liveUrl?: string;
   image: string;
 };
 
@@ -18,6 +20,7 @@ const projects: Project[] = [
     description:
       "An AI-powered study companion that aims to transform topics into structured learning paths, summaries, quizzes and flashcards.",
     url: "https://github.com/Maymoiz/StudyFlow-AI",
+    target: "_blank",
     image: "/projects/studyflow.png",
   },
   {
@@ -25,17 +28,27 @@ const projects: Project[] = [
     type: "PYTHON · SPACE TECHNOLOGY · DATA",
     description:
       "An open-source Space Traffic Management project exploring orbital data and predictive orbital safety.",
-    url: "",
+    url: "https://github.com/Maymoiz/Volo",
+    target: "_blank",
     image: "/projects/volo.png",
   },
   {
-    name: "Organised Learning Platform",
-    type: "FRONTEND · UI/UX",
+  name: "Distance Risk Analyzer",
+  type: "ESP32 · C++ (Arduino) · Wokwi · MQTT · IoT",
+  description:
+    "A distance risk analyzer that uses an ESP32 microcontroller to measure distances and analyze potential risks in real-time, with data visualization and MQTT integration.",
+  url: "https://github.com/Maymoiz/Distance_Risk_Analyzer",
+  liveUrl: "https://wokwi.com/projects/463674829541635073", // or demoUrl / wokwiUrl
+  image: "/projects/DistanceAnalyzer.png",
+},
+  {
+    name: "Memory Game",
+    type: " FRONTEND · GAME DEVELOPMENT · WEB DEVELOPMENT",
     description:
-      "A student-focused academic portal concept bringing lectures, results and communication into one organised interface.",
-    url: "",
-    image: "/projects/learning-platform.png",
-  },
+      "A simple memory game built with React, TypeScript and Tailwind CSS, featuring a responsive design and interactive gameplay.",
+    url: "https://github.com/Maymoiz/Memory-Game",
+    image: "/projects/bluematic.png",
+  }
 ];
 
 function ProjectImage({ src, name }: { src: string; name: string }) {
@@ -96,13 +109,18 @@ export default function Projects() {
             <span className="eyebrow">{project.type}</span>
             <h3>{project.name}</h3>
             <p>{project.description}</p>
-            {project.url ? (
-              <a href={project.url} target="_blank" rel="noopener noreferrer">
-                View project <ExternalLink size={16} aria-hidden="true" />
-              </a>
-            ) : (
-              <span className="project-coming">Project details coming soon</span>
-            )}
+            <div className="project-links">
+              {project.url && (
+                <a href={project.url} target="_blank" rel="noopener noreferrer">
+                  View project <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              )}
+              {project.liveUrl && (
+                <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                  Live demo <ExternalLink size={16} aria-hidden="true" />
+                </a>
+              )}
+            </div>
           </motion.article>
         ))}
       </div>
